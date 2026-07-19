@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events List - Eleasy Fun Run</title>
+    <style>
+        /* --- GENERAL STYLES & FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #ffffff;
+        }
+
+        .logo img {
+            height: 60px;
+            background-color: #fce136;
+            padding: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            color: #777777;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            color: #ff3b30;
+        }
+
+        /* --- EVENTS GRID SECTION --- */
+        .events-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Susunan 2 kolum seperti hi-fi */
+            gap: 30px;
+            justify-content: center;
+        }
+
+        /* --- EVENT CARD STYLES --- */
+        .event-card {
+            background-color: #dfd8a5; /* Warna latar belakang kad emas/khaki lembut */
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card-image-wrapper {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #eee; /* Placeholder jika gambar tiada */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        .card-details {
+            padding: 5px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .card-details p {
+            color: #ffffff; /* Semua teks info berwarna putih mengikut hi-fi */
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* --- REGISTER BUTTON --- */
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: auto;
+            padding-right: 10px;
+        }
+
+        .register-btn {
+            background-color: #1a7f9c; /* Biru pekat butang REGISTER */
+            color: #ffffff;
+            border: none;
+            padding: 10px 25px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .register-btn:hover {
+            background-color: #135d73;
+        }
+
+        .register-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #ffffff;
+            width: 100%;
+            margin-top: 80px;
+        }
+
+        .footer-banner {
+            background-color: #1a7f9c;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-banner img {
+            height: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 50px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: #ddd; /* Ganti dengan imej ikon media sosial anda */
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .footer-links-container {
+            display: flex;
+            gap: 80px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #666;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 900px) {
+            .events-grid {
+                grid-template-columns: 1fr; /* Tukar jadi 1 kolum pada skrin tablet/telefon */
+                max-width: 550px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+                text-align: center;
+            }
+            .footer-links-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div>
+        <img src="img\logo\logo fun run.png">
+        </div>
+
+        <nav>
+          </a>
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="product.html">Products</a>
+        <a href="about us.html">About us</a>   
+        </nav>
+
+    </header>
+
+    <!-- ================= MAIN EVENTS GRID ================= -->
+    <main class="events-section">
+        <div class="events-grid">
+
+            <!-- Kad 1: Toyota Start Your Impossible -->
+            <div class="event-card">
+                <div class="card-image-wrapper">
+                    <img src="img\poster\poster 1.png">
+                </div>
+                <div class="card-details">
+                    <p>Place: Dataran Wawasan, Putrajaya</p>
+                    <p>Date: 5 July 2026 | Saturday</p>
+                    <p>Time: 3:30 AM</p>
+                </div>
+                <div class="card-footer">
+                    <button class="register-btn" onclick="registerEvent('Toyota Start Your Impossible')">Register</button>
+                </div>
+            </div>
+
+            <!-- Kad 2: Larian Warisan Malaysia -->
+            <div class="event-card">
+                <div class="card-image-wrapper">
+                    <img src="img\poster\poster 2.png">
+                </div>
+                <div class="card-details">
+                    <p>Place: Ipoh Padang Jalan Tun Sambathan</p>
+                    <p>Date: 7 June 2026 | Sunday</p>
+                    <p>Time: 10:00 AM</p>
+                </div>
+                <div class="card-footer">
+                    <button class="register-btn" onclick="registerEvent('Larian Warisan Malaysia')">Register</button>
+                    
+                </div>
+            </div>
+
+            <!-- Kad 3: Batu Gajah Half Marathon -->
+            <div class="event-card">
+                <div class="card-image-wrapper">
+                    <img src="img\poster\poster 3.png">
+                </div>
+                <div class="card-details">
+                    <p>Place: Silverlakes Village Outlet</p>
+                    <p>Date: 23 Ogos 2026 | Sunday</p>
+                    <p>Time: 8:30 AM</p>
+                </div>
+                <div class="card-footer">
+                    <button class="register-btn" onclick="registerEvent('Batu Gajah Half Marathon')">Register</button>
+                </div>
+            </div>
+
+            <!-- Kad 4: Seal Run Bintulu Edition -->
+            <div class="event-card">
+                <div class="card-image-wrapper">
+                    <img src="img\poster\poster 4.png">
+                </div>
+                <div class="card-details">
+                    <p>Place: Dataran Wawasan, Putrajaya</p>
+                    <p>Date: 5 July 2026</p>
+                    <p>Time: 3:30 AM</p>
+                </div>
+                <div class="card-footer">
+                    <button class="register-btn" onclick="registerEvent('Seal Run Bintulu Edition')">Register</button>
+                </div>
+            </div>
+
+            <!-- Kad 5: Jom Walk With Mum -->
+            <div class="event-card">
+                <div class="card-image-wrapper">
+                    <img src="img\poster\poster 5.png">
+                </div>
+                <div class="card-details">
+                    <p>Place: Metropolitan Batu Jalan Ipoh</p>
+                    <p>Date: 10 May 2026 | Ahad</p>
+                    <p>Time: 7:00 AM</p>
+                </div>
+                <div class="card-footer">
+                    <button class="register-btn" onclick="registerEvent('Jom Walk With Mum')">Register</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="footer-banner">
+        <img src="img\logo\logo fun run.png">
+        </div>
+        
+        <div class="footer-content">
+            <div class="social-links">
+                <img src="img\product\ig.png">
+                
+                <img src="img\product\tt.jpg">
+                
+                <img src="img\product\threads.png">
+            </div>
+
+            <div class="footer-links-container">
+                <div class="footer-column">
+                    <h4>About Us</h4>
+                    <a href="#call">Call</a>
+                    <a href="#find-us">Find Us</a>
+                    <a href="#account">My Account</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#faq">FAQ</a>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // Fungsi untuk menguruskan butang pendaftaran acara
+        function registerEvent(eventName) {
+            alert("Anda telah memilih untuk mendaftar: " + eventName);
+            // Anda boleh masukkan logik navigasi atau sambungan borang di sini nanti
+        }
+
+        // Efek visual navigasi aktif semasa klik
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

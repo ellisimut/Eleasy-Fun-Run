@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us & Policy - Eleasy Fun Run</title>
+    <style>
+        /* --- GENERAL STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.4;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #ffffff;
+        }
+
+        .logo img {
+            height: 60px;
+            background-color: #fce136;
+            padding: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            color: #777777;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            color: #ff3b30;
+        }
+
+        /* --- ABOUT US HERO BANNER --- */
+        .about-banner {
+            position: relative;
+            width: 80%;
+            max-width: 1000px;
+            margin: 20px auto 40px auto;
+            height: 250px;
+            background: #ccc; /* Placeholder warna jika gambar tiada */
+            /* Letakkan gambar latar belakang larian anda di bawah */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('runners_banner.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .about-banner h1 {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .about-banner p {
+            font-size: 11px;
+            font-weight: 700;
+            max-width: 600px;
+            color: #000;
+        }
+
+        /* --- CONTENT SECTION (PRIVACY & TERMS) --- */
+        .content-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center; /* Memastikan semua teks di tengah mengikut hifi */
+        }
+
+        .section-block {
+            margin-bottom: 35px;
+        }
+
+        .section-block h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .section-block h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 15px;
+            margin-bottom: 2px;
+        }
+
+        .section-block p {
+            font-size: 15px;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 5px;
+        }
+
+        /* --- CONTACT BOX (GREY CONTAINER) --- */
+        .contact-box {
+            background-color: #ebebeb;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .contact-box p {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .contact-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #ffffff;
+            width: 100%;
+            margin-top: 60px;
+        }
+
+        .footer-banner {
+            background-color: #1a7f9c;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-banner img {
+            height: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 40px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: #ddd; /* Ganti dengan imej icon IG/Tiktok anda */
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .footer-links-container {
+            display: flex;
+            gap: 80px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #666;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .about-banner {
+                width: 95%;
+                height: auto;
+                padding: 40px 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            .footer-links-container {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div display: flex; justify-content: space-between; align-items center; padding:10px 5%>
+        <img src="img\logo\logo fun run.png">
+        </div>
+
+        <nav>
+        </a>
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="product.html">Products</a>
+        <a href="about us.html">About us</a> 
+        </nav>
+    </header>
+
+    <!-- ================= ABOUT HERO BANNER ================= -->
+    <section class="about-banner">
+        <h1>ABOUT US</h1>
+        <p>At Eleasy Fun Run, we believe every participant deserves an exciting and well-organised event. From smooth registration to race-day activities, we focus on delivering a fun, safe, and enjoyable experience for runners of all ages and fitness levels.</p>
+    </section>
+
+    <!-- ================= MAIN CONTENT TEXT ================= -->
+    <main class="content-container">
+        
+        <!-- Privacy Policy -->
+        <div class="section-block">
+            <h2>Privacy Policy</h2>
+            <p>Last updated: 1 January 2026</p>
+            <p>Eleasy Fun Run respects your privacy.</p>
+            <br>
+            <p>We do not sell or share your personal information with third parties except where required by law or for event operations.</p>
+            <p>If you have any questions regarding this privacy policy, please contact us at:</p>
+            <p>support@eleasyfunrun.com</p>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="section-block">
+            <h2>Terms & Conditions</h2>
+            
+            <h3>Registration</h3>
+            <p>All registrations are final after payment.</p>
+            <p>Registration fees are non-refundable.</p>
+            <p>Race entries cannot be transferred.</p>
+
+            <h3>Participants</h3>
+            <p>Participants are responsible for ensuring they are physically fit before joining the event.</p>
+
+            <h3>Race Safety</h3>
+            <p>Participants must follow instructions given by race officials and volunteers.</p>
+
+            <h3>Photography</h3>
+            <p>By participating, you agree that photos and videos taken during the event may be used for promotional purposes.</p>
+
+            <h3>Event Changes</h3>
+            <p>The organiser reserves the right to postpone, modify, or cancel the event due to unforeseen circumstances, including severe weather or public safety concerns.</p>
+
+            <h3>Liability</h3>
+            <p>Participants join the event at their own risk. The organiser shall not be liable for any injury, loss, or damage sustained during the event.</p>
+        </div>
+
+        <!-- ================= CONTACT GREY BOX ================= -->
+        <section class="contact-box">
+            <p>Call<br>+60 12-345 6789</p>
+            <p>Monday – Friday<br>9:00 AM – 6:00 PM</p>
+            <p>Find Us<br>
+               Email: support@eleasyfunrun.com<br>
+               Instagram: @eleasyfunrun<br>
+               TikTok: @eleasyfunrun<br>
+               Threads: @eleasy.funrun
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="footer-banner">
+        <img src="img\logo\logo fun run.png">    
+        </div>
+        
+        <div class="footer-content">
+            <!-- Sosmed Icons Placholder -->
+            <div class="social-links">
+               <img src="img\product\ig.png">
+                
+                <img src="img\product\tt.jpg">
+                
+                <img src="img\product\threads.png">
+            </div>
+
+            <!-- Footer Menu Links -->
+            <div class="footer-links-container">
+                <div class="footer-column">
+                    <h4>About Us</h4>
+                    <a href="#call">Call</a>
+                    <a href="#find-us">Find Us</a>
+                    <a href="#account">My Account</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#faq">FAQ</a>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // Fungsi interaktif untuk menukar status menu aktif apabila diklik
+        const links = document.querySelectorAll('nav ul li a');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

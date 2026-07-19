@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Eleasy Fun Run</title>
+    <style>
+        /* --- GENERAL STYLES & FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #ffffff;
+        }
+
+        .logo img {
+            height: 60px;
+            background-color: #fce136;
+            padding: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            color: #777777;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            color: #ff3b30;
+        }
+
+        /* --- COMMON CAROUSEL & SECTION BANNER --- */
+        .yellow-section-bg {
+            background-color: #fdfbc3; /* Latar belakang kuning lembut */
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .carousel-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin: 20px 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            overflow: hidden;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .carousel-card {
+            border: 5px solid #f2921d; /* Bingkai oren/kuning tebal pada kad */
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #eee;
+            width: 550px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-card.side-card {
+            width: 240px;
+            opacity: 0.7; /* Gambar sisi lebih kecil/pudar sedikit mengikut hifi */
+        }
+
+        .carousel-card img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        .arrow-btn {
+            background: none;
+            border: none;
+            font-size: 40px;
+            color: #ccc;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.2s;
+        }
+
+        .arrow-btn:hover {
+            color: #999;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            background-color: #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: #ccc;
+        }
+
+        /* --- JOIN US NOW SECTION --- */
+        .join-us-banner {
+            background-color: #1a7f9c; /* Bar biru pekat */
+            color: #ffffff;
+            width: 100%;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .events-vertical-list {
+            background-color: #fdfbc3;
+            width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .event-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .event-frame {
+            border: 5px solid #f2921d;
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+            background-color: #eee;
+        }
+
+        .event-frame img {
+            width: 100%;
+            display: block;
+        }
+
+        .register-btn {
+            background-color: #1a7f9c;
+            color: #ffffff;
+            border: none;
+            padding: 12px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.2s;
+        }
+
+        .register-btn:hover {
+            background-color: #135d73;
+        }
+
+        /* --- MOMENTS SECTION --- */
+        .moments-section {
+            background-color: #fce136; /* Latar belakang kuning terang */
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .moments-badge {
+            background-color: #fdfbc3;
+            color: #000000;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 8px 30px;
+            border-radius: 15px;
+            border: 1px solid #ccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .moment-card {
+            background-color: #eee;
+            overflow: hidden;
+            aspect-ratio: 1 / 1; /* Kekalkan bentuk kotak */
+        }
+
+        .moment-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #ffffff;
+            width: 100%;
+        }
+
+        .footer-banner {
+            background-color: #1a7f9c;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-banner img {
+            height: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 40px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: #ddd;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .footer-links-container {
+            display: flex;
+            gap: 80px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #666;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .carousel-card.side-card {
+                display: none; /* Sembunyikan kad tepi pada skrin kecil */
+            }
+            .carousel-card {
+                width: 100%;
+            }
+            .moments-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+                text-align: center;
+            }
+            .footer-links-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+
+        <div>
+        <img src="img\logo\logo fun run.png">
+        </div>
+
+        <nav>
+            </a>
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="product.html">Products</a>
+        <a href="about us.html">About us</a>   
+        </nav>
+    </header>
+
+    <main>
+        <!-- ================= TOP SLIDER SECTION ================= -->
+        <section class="yellow-section-bg">
+            <div class="carousel-container">
+                
+                <button class="arrow-btn">&#9664;</button>
+                <div class="carousel-track">
+                    <!-- Sisi Kiri -->
+                    <div class="carousel-card side-card">
+                        <img src="C:\Users\User\OneDrive\Desktop\Fun Run\img\poster\poster 3.png">
+                    </div>
+                    <!-- Tengah (Utama) -->
+                    <div class="carousel-card">
+                        <img src="C:\Users\User\OneDrive\Desktop\Fun Run\img\banner\banner 1.png">
+                    </div>
+                    <!-- Sisi Kanan -->
+                    <div class="carousel-card side-card">
+                        <img src="C:\Users\User\OneDrive\Desktop\Fun Run\img\poster\poster 2.png">
+                    </div>
+                </div>
+                <button class="arrow-btn">&#9654;</button>
+            </div>
+            <!-- Titik Indikator -->
+            <div class="carousel-dots">
+                <div class="dot"></div>
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </section>
+
+        <!-- ================= JOIN US NOW BLOCK ================= -->
+        <div class="join-us-banner">Join Us Now!</div>
+
+        <!-- ================= VERTICAL EVENTS LIST ================= -->
+        <section class="events-vertical-list">
+            
+            <!-- Acara 1 -->
+            <div class="event-block">
+                <div class="event-frame">
+                    <img src="img\poster\poster 1.png">
+                </div>
+                <button class="register-btn" onclick="goToRegister('Start Your Impossible')">Register</button>
+            </div>
+
+            <!-- Acara 2 -->
+            <div class="event-block">
+                <div class="event-frame">
+                    <img src="img\poster\poster 2.png">
+                </div>
+                <button class="register-btn" onclick="goToRegister('Larian Warisan Malaysia')">Register</button>
+            </div>
+
+            <!-- Acara 3 -->
+            <div class="event-block">
+                <div class="event-frame">
+                    <img src="img\poster\poster 3.png">
+                </div>
+                <button class="register-btn" onclick="goToRegister('Batu Gajah Half Marathon')">Register</button>
+            </div>
+
+            <!-- Acara 4 -->
+            <div class="event-block">
+                <div class="event-frame">
+                    <img src="img\poster\poster 4.png">
+                </div>
+                <button class="register-btn" onclick="goToRegister('Seal Run Bintulu')">Register</button>
+            </div>
+
+            <!-- Acara 5 -->
+            <div class="event-block">
+                <div class="event-frame">
+                    <img src="img\poster\poster 5.png">
+                </div>
+                <button class="register-btn" onclick="goToRegister('JOM Walk With Mum')">Register</button>
+            </div>
+
+        </section>
+
+        <!-- ================= KIT / PACK CAROUSEL SECTION ================= -->
+        <section class="yellow-section-bg">
+            <div class="carousel-container">
+                <button class="arrow-btn">&#9664;</button>
+                <div class="carousel-track">
+                    <div class="carousel-card side-card" style="width: 150px; border: none;">
+                        <img src="img\product\adss.png">
+                    </div>
+                    <div class="carousel-card" style="width: 400px; border: none;">
+                        <img src="img\product\ads.png" alt="Package A Entitlement">
+                    </div>
+                    <div class="carousel-card side-card" style="width: 150px; border: none;">
+                        <img src="img\product\adsss.png">
+                    </div>
+                </div>
+                <button class="arrow-btn">&#9654;</button>
+            </div>
+        </section>
+
+        <!-- ================= MOMENTS GALERI ================= -->
+        <section class="moments-section">
+            <div class="moments-badge">Moments</div>
+            <div class="moments-grid">
+                <div class="moment-card">
+                    <img src="img\moment\moment 1.png">
+                </div>
+                <div class="moment-card">
+                    <img src="img\moment\moment 2.png">
+                </div>
+                <div class="moment-card">
+                    <img src="img\moment\moment 3.png">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="footer-banner">
+            <img src="img\logo\logo fun run.png">
+        </div>
+        
+        <div class="footer-content">
+            <div class="social-links">
+            
+                <img src="img\product\ig.png">
+                
+                <img src="img\product\tt.jpg">
+                
+                <img src="img\product\threads.png">
+            </div>
+
+            <div class="footer-links-container">
+                <div class="footer-column">
+                    <h4>About Us</h4>
+                    <a href="#call">Call</a>
+                    <a href="#find-us">Find Us</a>
+                    <a href="#account">My Account</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#faq">FAQ</a>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // Logik butang Register
+        function goToRegister(eventName) {
+            console.log("Membuka pendaftaran untuk: " + eventName);
+            alert("Halaman pendaftaran bagi " + eventName + " akan dibuka.");
+        }
+
+        // Logik ringkas Slider/Carousel klik kesan interaktif hifi
+        const arrowButtons = document.querySelectorAll('.arrow-btn');
+        arrowButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Sedia untuk ditambah fungsi slide gambar ke kiri/kanan mengikut array gambar anda nanti
+                console.log("Slider ditukar");
+            });
+        });
+    </script>
+</body>
+</html>

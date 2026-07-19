@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runner Pack - Jom Fun Run</title>
+    <style>
+        /* --- GENERAL STYLES & FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #ffffff;
+        }
+
+        .logo img {
+            height: 60px; /* Laraskan mengikut saiz logo anda */
+            background-color: #fce136; /* Warna kuning placeholder logo */
+            padding: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            color: #777777;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            color: #ff3b30; /* Warna merah untuk menu aktif/hover */
+        }
+
+        /* --- MAIN CONTENT AREA --- */
+        .page-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin: 40px 0;
+            text-transform: uppercase;
+        }
+
+        .runner-pack-section {
+            background-color: #fdfbc3; /* Latar belakang kuning lembut */
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .section-headline {
+            font-size: 42px;
+            font-weight: 800;
+            font-style: italic;
+            color: #f2921d; /* Warna oren teks */
+            text-shadow: 2px 2px 0px #000; /* Kesan stroke hitam */
+            -webkit-text-stroke: 1px black;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* --- EVENT CARDS --- */
+        .event-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .event-badge {
+            background-color: #fce136; /* Kuning terang untuk nama event */
+            color: #000000;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 8px 40px;
+            text-align: center;
+            border-radius: 2px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: fit-content;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            background: #e2e2e2; /* Placeholder jika gambar tiada */
+            border-radius: 40px;
+            min-height: 400px; /* Anggaran tinggi kad gambar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Kesan bayang bertingkat (Double shadow hifi) */
+            box-shadow: 25px 25px 0px #ebefa3; 
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 40px;
+            display: block;
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #ffffff;
+            width: 100%;
+        }
+
+        .footer-banner {
+            background-color: #1a7f9c; /* Warna biru pekat footer banner */
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer-banner img {
+            height: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 60px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: #ddd; /* Placeholder icon sosmed */
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .footer-links-container {
+            display: flex;
+            gap: 80px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: #1a7f9c;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+                text-align: center;
+            }
+            .footer-links-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .image-wrapper {
+                box-shadow: 15px 15px 0px #ebefa3;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div display: flex; justify-content: space-between; align-items center; padding:10px 5%>
+        <img src="img\logo\logo fun run.png">
+        </div>
+
+        <nav>
+            </a>
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="product.html">Products</a>
+        <a href="about us.html">About us</a> 
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="page-title">Runner Pack</h1>
+
+        <section class="runner-pack-section">
+            <h2 class="section-headline">Your registration includes</h2>
+
+            <div class="event-container">
+                <div class="event-badge">Toyota Start Your Impossible Outrun 2026</div>
+                <div class="image-wrapper">
+                <img src="img\product\products 1.png">
+                </div>
+            </div>
+
+            <div class="event-container">
+                <div class="event-badge">Larian Warisan Malaysia 2026</div>
+                <div class="image-wrapper">
+                <img src="img\product\product 2.png">
+                </div>
+            </div>
+
+            <div class="event-container">
+                <div class="event-badge">Batu Gajah Half Marathon 2026</div>
+                <div class="image-wrapper">
+                <img src="img\product\product 3.png">
+                </div>
+            </div>
+
+            <div class="event-container">
+                <div class="event-badge">Seal Run Bintulu Edition 2026</div>
+                <div class="image-wrapper">
+                <img src="img\product\product 4.png">
+                </div>
+            </div>
+
+            <div class="event-container">
+                <div class="event-badge">JOM Walk With Mum</div>
+                <div class="image-wrapper">
+                <img src="img\product\product 5.png">
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-banner">
+        <img src="img\logo\logo fun run.png">
+        </div>
+        
+        <div class="footer-content">
+            <!-- Social Media Section -->
+            <div class="social-links">
+                <img src="img\product\ig.png">
+                
+                <img src="img\product\tt.jpg">
+                
+                <img src="img\product\threads.png">
+            </div>
+
+            <!-- Links Columns -->
+            <div class="footer-links-container">
+                <div class="footer-column">
+                    <h4>About Us</h4>
+                    <a href="#call">Call</a>
+                    <a href="#find-us">Find Us</a>
+                    <a href="#account">My Account</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#faq">FAQ</a>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // JavaScript ringkas untuk menukar fungsi 'active class' pada menu navigasi apabila diklik
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
